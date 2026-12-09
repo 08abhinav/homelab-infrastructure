@@ -454,7 +454,7 @@ flowchart TB
 **Understanding the network**
 
 1. Mac acts as our management workstation.
-2. Tailscale provides remote access to the physical HomeLab host.
+2. Tailscale provides remote access to the physical HomeLab host (skip for now, it would make sense in upcoming docs).
 3. The physical host manages the virtual network through libvirt.
 4. `virbr0` connects the virtual machines to the host's virtual network.
 5. NAT allows guest machines to communicate with external networks through the host.
