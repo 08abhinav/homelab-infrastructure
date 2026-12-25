@@ -1,0 +1,168 @@
+---
+title: Homelab
+description: A personal home lab built from scratch on an old laptop, with Linux, virtualization, Kubernetes, networking and observability documented step by step.
+template: splash
+hero:
+  title: Building my own infrastructure, one problem at a time.
+  tagline: This is my journey of building and managing a personal home lab from scratch. What started as an old laptop is gradually becoming a hands-on infrastructure environment where I experiment with Linux, virtualization, Kubernetes, networking, automation and observability. Every setup, failure, troubleshooting session and lesson learned is documented here.
+  image:
+    html: |
+      <svg viewBox="0 0 360 280" role="img" aria-label="Home lab architecture: an Ubuntu laptop running KVM, two virtual machines and a Kubernetes cluster" style="width:100%;height:auto;color:var(--sl-color-text);font:12px var(--sl-font-mono)">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="10" width="340" height="210" rx="14" opacity=".55"/>
+          <rect x="24" y="48" width="312" height="30" rx="8"/>
+          <rect x="24" y="92" width="148" height="84" rx="10"/>
+          <rect x="188" y="92" width="148" height="84" rx="10"/>
+          <rect x="10" y="236" width="100" height="26" rx="13" opacity=".7"/>
+          <rect x="130" y="236" width="100" height="26" rx="13" opacity=".7"/>
+          <rect x="250" y="236" width="100" height="26" rx="13" opacity=".7"/>
+        </g>
+        <g style="color:var(--sl-color-accent)" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="24" y="186" width="312" height="26" rx="8"/>
+        </g>
+        <g fill="currentColor" text-anchor="middle">
+          <text x="180" y="68">KVM · QEMU · libvirt</text>
+          <text x="98" y="118">control-plane VM</text>
+          <text x="98" y="138" opacity=".7">Ubuntu Server</text>
+          <text x="98" y="158" opacity=".7">containerd</text>
+          <text x="262" y="118">worker VM</text>
+          <text x="262" y="138" opacity=".7">Ubuntu Server</text>
+          <text x="262" y="158" opacity=".7">containerd</text>
+          <text x="60" y="253">Tailscale</text>
+          <text x="180" y="253">Netdata</text>
+          <text x="300" y="253">Headlamp</text>
+        </g>
+        <text x="24" y="34" fill="currentColor">HP laptop · Ubuntu host</text>
+        <text x="180" y="203" text-anchor="middle" style="fill:var(--sl-color-accent)">Kubernetes · kubeadm · Flannel</text>
+      </svg>
+  actions:
+    - text: Explore Documentation
+      link: /docs/
+      icon: right-arrow
+      variant: primary
+    - text: View GitHub Repository
+      link: https://github.com/08abhinav/homelab-infrastructure
+      icon: external
+      variant: secondary
+---
+ 
+import { Aside, Badge, Card, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import Checklist from '../../components/landing/Checklist.astro';
+import Mantra from '../../components/landing/Mantra.astro';
+import PullQuote from '../../components/landing/PullQuote.astro';
+import Stats from '../../components/landing/Stats.astro';
+ 
+<p>
+  <Badge text="Active" variant="success" /> &nbsp;2-node Kubernetes cluster running
+</p>
+ 
+<Stats
+  items={[
+    { value: '8 GB', label: 'RAM' },
+    { value: '256 GB', label: 'storage' },
+    { value: '2', label: 'virtual machines' },
+    { value: '1', label: 'kubeadm cluster' },
+  ]}
+/>
+ 
+## More than just an old computer running Linux.
+ 
+A home lab is a personal computing environment used to build, experiment with, operate and understand real-world technologies.
+ 
+It provides a controlled environment where infrastructure concepts can be explored practically instead of relying entirely on theoretical knowledge or managed cloud services.
+ 
+In this project, an old HP laptop is transformed into a virtualization host. It runs multiple virtual machines that form the foundation of a Kubernetes environment.
+ 
+<CardGrid>
+  <Card title="What is a home lab?">
+    A personal environment where you build, run and break real systems on hardware you control, then fix them yourself.
+  </Card>
+  <Card title="Why do engineers build one?">
+    It is a safe place to fail, with no cloud bill. Owning the whole stack, from hardware up, shows how the pieces fit together.
+  </Card>
+  <Card title="What can you explore?">
+    Linux administration, networking, virtualization, containers and Kubernetes, monitoring, automation and security.
+  </Card>
+  <Card title="How is it different from running apps locally?">
+    A local app is one process on one machine. A lab has several machines, networks between them and the operational problems that follow: certificates expire, nodes run out of memory, pods cannot reach each other.
+  </Card>
+</CardGrid>
+ 
+ 
+:::tip[The key idea]
+Learning infrastructure means understanding how components interact, not just learning commands.
+:::
+ 
+## What I'm exploring
+ 
+The lab keeps evolving. These are the areas I work in.
+ 
+<CardGrid>
+  <Card title="Linux and system administration" icon="laptop">
+    Users and permissions, services, processes, storage, resource monitoring and troubleshooting.
+  </Card>
+  <Card title="Networking" icon="random">
+    IP addressing, routing, DNS, firewalls, NAT, SSH and virtual networking.
+  </Card>
+  <Card title="Virtualization" icon="setting">
+    KVM, QEMU, libvirt, virtual machines and resource allocation.
+  </Card>
+  <Card title="Kubernetes" icon="puzzle">
+    A cluster built with kubeadm: its components, networking, workloads and storage.
+  </Card>
+  <Card title="DevOps and automation" icon="rocket">
+    Docker, Terraform, Ansible, CI/CD pipelines and infrastructure automation.
+  </Card>
+  <Card title="Observability" icon="magnifier">
+    Monitoring, metrics, dashboards, logging and learning how to investigate system behaviour.
+  </Card>
+</CardGrid>
+ 
+## Why this homelab?
+ 
+<PullQuote>The best way to understand infrastructure is to work with it directly.</PullQuote>
+ 
+Cloud platforms and managed services make it easier to deploy applications, but they can also hide many of the underlying concepts. I want to understand what happens beneath those abstractions.
+ 
+This lab gives me a place to:
+ 
+<Checklist
+  items={[
+    'Get comfortable working with Linux systems.',
+    'Understand networking beyond just running commands.',
+    'Learn how virtual machines and containers actually work.',
+    'Build and troubleshoot a Kubernetes cluster.',
+    'Simulate infrastructure problems and investigate their root causes.',
+    'Practice skills relevant to system administration, DevOps, SRE and platform engineering.',
+  ]}
+/>
+ 
+<Aside type="note" title="Limited hardware is part of the lesson">
+  I'm working with limited hardware resources, which makes resource allocation, performance monitoring and troubleshooting part of the learning experience.
+</Aside>
+ 
+## Where to go next
+ 
+<CardGrid>
+  <LinkCard
+    title="Start with the docs"
+    description="Follow the guides in order, from the bare laptop to the cluster."
+    href="/docs/"
+  />
+  <LinkCard
+    title="Browse the repository"
+    description="Configs, scripts and notes live on GitHub."
+    href="https://github.com/08abhinav/homelab-infrastructure"
+  />
+</CardGrid>
+ 
+## A note before you dive in
+ 
+<Aside type="note" title="This is a learning environment">
+  This is a personal learning and experimentation setup, not a production infrastructure. Configurations may change, experiments may fail, and some implementations are intentionally simplified because of hardware limits.
+ 
+  If you're learning Linux, networking, Kubernetes or infrastructure engineering, explore freely. I hope some of these experiments and troubleshooting notes help you along the way.
+</Aside>
+ 
+<Mantra steps={['Build it', 'Break it', 'Understand it', 'Fix it', 'Repeat']} />
+ 

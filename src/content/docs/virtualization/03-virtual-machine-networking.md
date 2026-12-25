@@ -1,4 +1,6 @@
-# 03 - Virtual Machine Networking
+---
+title: "Virtual Machine Networking"
+---
 
 This document explains how networking is configured for the virtual
 machines (VMs) in the Home lab. It covers the Libvirt default NAT

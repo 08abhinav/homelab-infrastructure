@@ -1,0 +1,27 @@
+/*
+ * Sidebar spacing.
+ * Top-level links (Home, Overview) were tightly packed, while groups (Prerequisites,
+ * Virtualization) and the last link sat much further apart. This makes every top-level
+ * row the same height with one small, even gap between them.
+ * ":root" raises specificity so these rules win over the theme's own sidebar styles.
+ */
+:root .sidebar-content .top-level {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+:root .sidebar-content .top-level > li,
+:root .sidebar-content .top-level > li + li {
+  margin: 0;
+}
+
+:root .sidebar-content details {
+  margin: 0;
+  padding: 0;
+}
+
+:root .sidebar-content summary {
+  margin: 0;
+  padding-block: 0.3em;
+}

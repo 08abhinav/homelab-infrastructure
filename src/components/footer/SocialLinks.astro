@@ -1,0 +1,51 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { SOCIALS } from '../../config/site';
+
+// Entries without a URL are skipped, so an unset handle never renders a dead link.
+const links = SOCIALS.filter((social) => social.href);
+---
+
+<ul class="socials">
+  {
+    links.map((social) => (
+      <li>
+        <a
+          href={social.href}
+          aria-label={social.name}
+          title={social.name}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name={social.icon} size="1.15rem" />
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .socials {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 50%;
+    color: var(--sl-color-gray-2);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-accent);
+    background: var(--sl-color-accent-low);
+  }
+</style>

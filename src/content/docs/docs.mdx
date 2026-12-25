@@ -1,0 +1,39 @@
+---
+title: Documentation
+description: Everything documented in the homelab, in the order to follow it.
+---
+ 
+import { Aside } from '@astrojs/starlight/components';
+import SectionPages from '../../components/docs/SectionPages.astro';
+ 
+This is the full write-up of how the lab is built, from a bare laptop to a Kubernetes cluster. Each guide builds on the one before it, so read them in order the first time. Once you know your way around, use the sidebar to jump to any page.
+ 
+## Where to start
+ 
+1. **Prerequisites.** Get the laptop ready: Ubuntu, remote access over SSH, firewall rules with UFW and reaching the lab from other networks with Tailscale.
+2. **Virtualization.** Turn the laptop into a virtualization host with KVM, QEMU and libvirt, ready to run the virtual machines that form the cluster.
+ 
+<Aside type="tip" title="New here?">
+  Begin with the first guide under Prerequisites. Every guide lists what it needs, so you will always know if you skipped something.
+</Aside>
+ 
+## Prerequisites
+ 
+The base setup that everything else sits on.
+ 
+<SectionPages directory="prerequisites" />
+ 
+## Virtualization
+ 
+Running virtual machines on the laptop.
+ 
+<SectionPages directory="virtualization" />
+ 
+## On the way
+ 
+More sections will appear here and in the sidebar as they are written:
+ 
+- Building a Kubernetes cluster with kubeadm
+- Monitoring the lab
+- Troubleshooting write-ups
+ 

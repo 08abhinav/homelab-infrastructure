@@ -1,0 +1,84 @@
+---
+// Lists the pages inside one docs folder, in sidebar order, so the Docs landing page
+// never needs updating when you add a guide. Give each page a `description` in its
+// frontmatter to show a one-line summary under its title.
+import { getCollection } from 'astro:content';
+
+interface Props {
+  directory: string;
+}
+
+const { directory } = Astro.props;
+
+const pages = (await getCollection('docs'))
+  .filter((entry) => entry.id.startsWith(`${directory}/`) && !entry.id.endsWith('/index'))
+  .sort(
+    (a, b) =>
+      (a.data.sidebar?.order ?? Infinity) - (b.data.sidebar?.order ?? Infinity) ||
+      a.id.localeCompare(b.id, undefined, { numeric: true }),
+  );
+---
+
+{
+  pages.length === 0 ? (
+    <p class="empty">Guides for this section are on the way.</p>
+  ) : (
+    <ol class="pages">
+      {pages.map((page, index) => (
+        <li>
+          <a href={`/${page.id}/`}>
+            <span class="num">{String(index + 1).padStart(2, '0')}</span>
+            <span class="text">
+              <strong>{page.data.title}</strong>
+              {page.data.description && <span class="desc">{page.data.description}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .pages {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  a:hover,
+  a:focus-visible {
+    border-color: var(--sl-color-accent);
+    transform: translateY(-2px);
+  }
+  .num {
+    color: var(--sl-color-accent-high);
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-text-sm);
+  }
+  .text {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .desc {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .empty {
+    color: var(--sl-color-gray-3);
+  }
+</style>

@@ -1,4 +1,6 @@
-# Creating Virtual Machines
+---
+title: "Creating Virtual Machines"
+---
 
 ## 1. Overview
 

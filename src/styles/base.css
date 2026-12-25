@@ -1,0 +1,34 @@
+/* Site-wide rules: hidden scrollbars and guards against horizontal overflow. */
+
+/* Hide scrollbars everywhere. Scrolling by wheel, trackpad, touch and keyboard still works. */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Code blocks keep a thin scrollbar so wide commands are known to scroll sideways. */
+pre {
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+}
+pre::-webkit-scrollbar {
+  display: block;
+  height: 6px;
+}
+pre::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--sl-color-gray-5);
+}
+
+/* Responsive safety: nothing should push the page wider than the screen. */
+body {
+  overflow-x: clip;
+}
+img,
+svg,
+video {
+  max-width: 100%;
+}

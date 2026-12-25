@@ -1,0 +1,55 @@
+/*
+ * Floating glass header.
+ * Starlight renders the <header> element in its page frame, so this has to be global CSS.
+ * The header's contents live in src/components/Header.astro.
+ */
+
+:root {
+  /* room reserved for the floating bar: the bar is 1.5rem shorter, leaving a gap above and below */
+  --sl-nav-height: 5.5rem;
+  --header-gap: 0.75rem; /* space between the bar and the screen edge */
+  --header-pad: 1rem; /* space between the bar's edge and its contents */
+  /* Starlight places its mobile menu button with this variable, so it lines up with our padding */
+  --sl-nav-pad-x: calc(var(--header-gap) + var(--header-pad));
+
+  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+  --glass-border: rgb(255 255 255 / 0.16);
+  --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --glass-hover: rgb(255 255 255 / 0.08);
+}
+
+:root[data-theme='light'] {
+  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.45));
+  --glass-border: rgb(0 0 0 / 0.1);
+  --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --glass-hover: rgb(0 0 0 / 0.06);
+}
+
+/* ":root" raises specificity above Starlight's scoped header styles */
+:root header.header {
+  inset-block-start: var(--header-gap);
+  inset-inline: var(--header-gap);
+  width: auto;
+  height: calc(var(--sl-nav-height) - 1.5rem);
+  padding-inline: var(--header-pad);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: var(--glass-shadow);
+}
+
+@media (min-width: 50rem) {
+  :root {
+    --header-pad: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root header.header {
+    background: var(--sl-color-bg-nav);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

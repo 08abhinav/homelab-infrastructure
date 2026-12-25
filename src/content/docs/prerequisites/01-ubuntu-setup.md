@@ -1,4 +1,6 @@
-# Prerequisites & Initial Setup
+---
+title: "Prerequisites & Initial Setup"
+---
 
 Before building the homelab, let's prepare the machine that will run everything.
 

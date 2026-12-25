@@ -1,4 +1,6 @@
-# Networking and Remote Setup
+---
+title: "Networking and Remote Setup"
+---
 
 ## Overview
 
@@ -314,7 +316,7 @@ ping <mac-ip-address>
 ping <homelab-ip-address>
 ```
 
-![Ping from Mac to HomeLab](./screenshots/ping-remote.png)
+<!-- ![Ping from Mac to HomeLab](./screenshots/ping-remote.png) -->
 
 Observe whether both devices can communicate.
 
