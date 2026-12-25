@@ -46,9 +46,6 @@ The project is organised around the different areas of infrastructure that I'm e
 | Automation | Infrastructure automation, configuration management and CI/CD experiments. |
 | Observability | Monitoring, metrics, dashboards, logging and troubleshooting. |
 
-For the complete documentation, visit:
-
-**[homelab.abhinavnegi.site](https://homelab.abhinavnegi.site)**
 
 ## Repository Structure
 
