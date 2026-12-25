@@ -1,0 +1,57 @@
+.home-status {     
+    display: flex;     
+    flex-wrap: wrap;     
+    gap: 0.55rem;     
+    margin: 1.5rem 0 2rem;   
+}    
+
+.roadmap {     
+    display: grid;     
+    gap: 1.5rem;     
+    margin: 1.5rem 0 2rem;   
+}    
+
+.roadmap-item {     
+    display: grid;     
+    grid-template-columns: 2.6rem minmax(0, 1fr);     
+    gap: 1rem;     
+    align-items: start;   
+}    
+
+.roadmap-marker {     
+    display: grid;     
+    place-items: center;     
+    width: 2.5rem;     
+    height: 2.5rem;     
+    border: 1px solid var(--sl-color-gray-5);     
+    border-radius: 50%;     
+    color: var(--sl-color-text);    
+    font-size: 0.8rem;     
+    font-weight: 700;   
+}    
+
+.roadmap-marker.completed {     
+    border-color: var(--sl-color-green);     
+    color: var(--sl-color-green);   
+}    
+
+.roadmap-item p {     
+    margin-top: 0.45rem;   
+}    
+
+.final-line {     
+    margin: 2.5rem 0 1rem;     
+    padding: 1.5rem;      
+    border-top: 1px solid var(--sl-color-hairline);     
+    border-bottom: 1px solid var(--sl-color-hairline);     
+    text-align: center;     
+    font-size: 1.15rem;   
+}   
+
+@media (max-width: 600px) 
+{     
+    .roadmap-item {       
+        gap: 0.7rem;     
+    }   
+}
+    

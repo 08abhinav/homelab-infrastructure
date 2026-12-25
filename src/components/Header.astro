@@ -1,0 +1,67 @@
+---
+// Overrides Starlight's Header. It reuses Starlight's own Search and ThemeSelect,
+// so search and the theme switch keep working. Glass styling is in src/styles/glass-header.css.
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import NavLinks from './header/NavLinks.astro';
+---
+
+<div class="bar">
+  <div class="brand"><SiteTitle {...Astro.props} /></div>
+  <NavLinks currentPath={Astro.url.pathname} />
+  <div class="tools">
+    <div class="search"><Search {...Astro.props} /></div>
+    <div class="theme"><ThemeSelect {...Astro.props} /></div>
+  </div>
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 100%;
+  }
+  .brand {
+    flex: none;
+    font-size: var(--sl-text-lg);
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-inline-start: auto;
+  }
+  .search {
+    flex: 0 1 22rem;
+    min-width: 0;
+  }
+  /* larger, rounder controls on desktop: these elements belong to Starlight, hence :global */
+  @media (min-width: 50rem) {
+    .search :global(button) {
+      min-height: 2.75rem;
+      padding-inline: 1rem;
+      border-radius: 999px;
+      font-size: var(--sl-text-base);
+    }
+    .theme :global(select) {
+      min-height: 2.75rem;
+      font-size: var(--sl-text-base);
+    }
+  }
+  /* phones and small tablets: Starlight's menu button sits at the right edge, so leave room for it;
+     the theme switch lives inside its mobile menu */
+  @media (max-width: 49.99rem) {
+    .bar {
+      gap: 0.75rem;
+      padding-inline-end: calc(var(--sl-menu-button-size, 2rem) + 0.75rem);
+    }
+    .tools {
+      gap: 0.5rem;
+    }
+    .theme {
+      display: none;
+    }
+  }
+</style>

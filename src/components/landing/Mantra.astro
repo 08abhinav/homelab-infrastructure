@@ -1,0 +1,36 @@
+---
+// A closing line, one short phrase per step. The last phrase uses the accent colour.
+interface Props {
+  steps: string[];
+}
+
+const { steps } = Astro.props;
+---
+
+<p class="mantra">
+  {steps.map((step, i) => <span class:list={['step', { last: i === steps.length - 1 }]}>{step}.</span>)}
+</p>
+
+<style>
+  .mantra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.1rem;
+    margin: 2rem 0 0;
+    padding: clamp(1.5rem, 5vw, 3rem) 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(60% 120% at 50% 0%, var(--sl-color-accent-low), transparent 70%),
+      var(--sl-color-bg-nav);
+    color: var(--sl-color-white);
+    font-size: clamp(1.4rem, 5vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .last {
+    color: var(--sl-color-accent);
+  }
+</style>

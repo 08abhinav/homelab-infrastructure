@@ -1,0 +1,8 @@
+---
+// Keeps Starlight's footer (edit link, last updated, previous/next) and adds our own below it.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import SiteFooter from './footer/SiteFooter.astro';
+---
+
+<Default {...Astro.props}><slot /></Default>
+<SiteFooter />

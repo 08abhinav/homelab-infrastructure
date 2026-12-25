@@ -1,0 +1,22 @@
+/*
+ * Home page hero.
+ * - Less empty space above and below it.
+ * - A larger architecture diagram (it was capped at 70% of its column, 20rem at most).
+ * ":root body" raises specificity above Starlight's own hero styles.
+ */
+:root body .hero {
+  padding-block: clamp(1rem, 3vmin, 2.5rem) clamp(2rem, 5vmin, 4rem);
+}
+
+:root body .hero > .hero-html,
+:root body .hero > img {
+  width: 100%;
+  max-width: 34rem;
+}
+
+/* give the diagram's column more room next to the text on wide screens */
+@media (min-width: 50rem) {
+  :root body .hero {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
