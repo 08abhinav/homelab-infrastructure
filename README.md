@@ -1,130 +1,200 @@
 # Homelab Infrastructure
 
-A hands-on infrastructure lab built using an old laptop to explore Linux, networking, virtualization, Kubernetes, and DevOps practices.
+**Building, managing and understanding infrastructure through hands-on experiments.**
+
+[![Website](https://img.shields.io/badge/Website-homelab.abhinavnegi.site-blue)](https://homelab.abhinavnegi.site)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?logo=github)](https://github.com/08abhinav/homelab-infrastructure)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ## Introduction
 
-This repository documents my journey of building and managing my own homelab from scratch.
+This repository documents my journey of building and managing a personal homelab from scratch.
 
-The idea is simple: instead of only learning concepts through courses and documentation, I want to build things, experiment with them, break them, troubleshoot failures, and understand what is actually happening under the hood.
+The project started with an old HP laptop that I wanted to use for something more than everyday computing. Instead of learning infrastructure only through courses, tutorials and managed cloud services, I wanted an environment where I could build things myself, experiment, break things, troubleshoot failures and understand what is happening under the hood.
 
-I'm using an old HP laptop as my home server and running virtual machines on top of it to create an environment where I can experiment with infrastructure without depending entirely on cloud platforms.
+The laptop now runs Ubuntu and acts as my home server. On top of it, I run virtual machines that provide an environment for experimenting with Linux, networking, Kubernetes and other infrastructure technologies.
 
-The goal isn't just to get things running. It's to understand how different components work together, how they communicate, where things fail, and how to diagnose and fix those failures.
+The goal isn't simply to get everything running. I want to understand how different components work together, how they communicate, where things fail and how to investigate and fix those failures.
 
-## What I'm Working On
+**This repository is both my learning environment and a record of the engineering decisions I make along the way.**
 
-This homelab is a continuously evolving project. Some of the areas I'm exploring include:
+## Project Goals
 
-- **Linux & System Administration:** User and permission management, services, processes, storage, resource monitoring, and troubleshooting.
-- **Networking:** IP addressing, routing, DNS, firewalls, NAT, SSH, and virtual networking.
-- **Virtualization:** Understanding KVM, QEMU, libvirt, virtual machines, and resource allocation.
-- **Kubernetes:** Building a cluster using kubeadm, understanding cluster components, networking, workloads, and storage.
-- **DevOps & Automation:** Working with Docker, Terraform, Ansible, CI/CD pipelines, and infrastructure automation.
-- **Observability:** Setting up monitoring, metrics, dashboards, logging, and learning how to investigate system behaviour.
+Some of the things I want to understand and practice through this project:
 
-## Why This Homelab?
+- Linux administration, system services, processes, storage and resource management.
+- Networking concepts such as IP addressing, routing, DNS, NAT, firewalls and SSH.
+- Virtualization using KVM, QEMU and libvirt.
+- Container runtimes, container networking and Kubernetes internals.
+- Infrastructure automation, configuration management and CI/CD.
+- Monitoring, metrics, logging and troubleshooting.
+- Understanding failures through investigation rather than blindly applying solutions.
 
-I believe the best way to understand infrastructure is to work with it directly.
+I'm also working with limited hardware resources. Memory, CPU and storage constraints are part of the environment, so resource allocation and performance troubleshooting are important parts of the learning process.
 
-Cloud platforms and managed services make it easier to deploy applications, but they can also hide many of the underlying concepts. I want to understand what happens beneath those abstractions.
+## What This Repository Covers
 
-This lab gives me a place to:
+The project is organised around the different areas of infrastructure that I'm exploring.
 
-- Get comfortable working with Linux systems.
-- Understand networking beyond just running commands.
-- Learn how virtual machines and containers actually work.
-- Build and troubleshoot a Kubernetes cluster.
-- Simulate infrastructure problems and investigate their root causes.
-- Practice skills that are relevant to System Administration, DevOps, SRE, and Platform Engineering.
-
-I'm also working with limited hardware resources, which makes resource allocation, performance monitoring, and troubleshooting part of the learning experience.
-
-## Infrastructure Overview
-
-The current setup uses an old HP laptop running Ubuntu as the host machine. KVM/QEMU and libvirt provide the virtualization layer, with separate Ubuntu Server virtual machines for the Kubernetes control plane and worker.
-
-| Component | Setup |
+| Area | What you'll find |
 |---|---|
-| Host machine | HP 15s laptop |
-| Host OS | Ubuntu |
-| Virtualization | KVM / QEMU |
-| VM management | libvirt |
-| Virtual machines | Ubuntu Server |
-| VM networking | Libvirt NAT |
-| Kubernetes | kubeadm (planned / in progress) |
+| Prerequisites | Hardware details, Ubuntu installation, initial configuration and preparation. |
+| Linux & System Administration | System configuration, users, permissions, services and troubleshooting. |
+| Networking | IP addressing, routing, DNS, firewalls, SSH, NAT and virtual networking. |
+| Virtualization | KVM, QEMU, libvirt, virtual machines, storage and resource allocation. |
+| Kubernetes | kubeadm, cluster architecture, workloads, networking, storage and cluster administration. |
+| Automation | Infrastructure automation, configuration management and CI/CD experiments. |
+| Observability | Monitoring, metrics, dashboards, logging and troubleshooting. |
 
-This setup will evolve as I add more services and experiment with different infrastructure components.
 
 ## Repository Structure
 
-The repository is organized by topic so that configurations, notes, experiments, and troubleshooting records are easy to find.
+The project uses Astro and Starlight to present its technical documentation as a website.
+
+All published documentation is maintained in one canonical location: `src/content/docs/`. This avoids maintaining separate copies of the same documentation.
 
 ```text
 homelab-infrastructure/
-├── prerequisites/
-├── docs/
-├── virtualization/
-├── networking/
-├── kubernetes/
-├── automation/
-├── observability/
-├── scripts/
+│
+├── public/                     # Static assets
+│
+├── src/
+│   ├── components/             # Reusable website components
+│   ├── config/                 # Website configuration
+│   ├── content/
+│   │   └── docs/               # Technical documentation
+│   │       ├── index.mdx
+│   │       ├── prerequisites/
+│   │       ├── virtualization/
+│   │       ├── networking/
+│   │       ├── kubernetes/
+│   │       ├── automation/
+│   │       └── observability/
+│   │
+│   └── styles/                 # Custom styles
+│
+├── astro.config.mjs
+├── package.json
+├── package-lock.json
+├── CONTRIBUTING.md
+├── LICENSE
 └── README.md
 ```
 
-### Table of Contents
+The structure will grow as new areas and experiments are added.
 
-| Directory | Description |
+## Open Source & Contributions
+
+This is an open-source project, and contributions are welcome.
+
+You don't need to be an expert in Kubernetes or infrastructure engineering to contribute. If you find an issue, notice an incorrect explanation, have an improvement in mind or want to share a useful learning resource, you're welcome to participate.
+
+Some ways to contribute:
+
+- Improve existing documentation.
+- Fix spelling, grammar or technical inaccuracies.
+- Add explanations, diagrams or examples.
+- Report broken links or website issues.
+- Suggest improvements to the website and its navigation.
+- Add new guides or troubleshooting experiences.
+- Share ideas for improving the homelab architecture.
+
+### Getting started
+
+1. Fork the repository.
+2. Clone your fork.
+3. Create a working branch from the `site` branch.
+4. Make your changes.
+5. Test the website locally.
+6. Push your branch and open a pull request targeting `site`.
+
+For detailed instructions, read **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+
+### Branching strategy
+
+The project maintains two permanent branches:
+
+| Branch | Purpose |
 |---|---|
-| [Prerequisites](./prerequisites/) | Initial setup, hardware details, software requirements, and preparation. |
-| [Documentation](./docs/) | Architecture decisions, learning notes, setup guides, and technical explanations. |
-| [Virtualization](./virtualization/) | KVM, QEMU, libvirt, VM creation, storage, and resource management. |
-| [Networking](./networking/) | Host and VM networking, NAT, routing, DNS, firewalls, and SSH. |
-| [Kubernetes](./kubernetes/) | kubeadm cluster setup, cluster architecture, workloads, networking, and storage. |
-| [Automation](./automation/) | Infrastructure automation, configuration management, and CI/CD experiments. |
-| [Observability](./observability/) | Monitoring, metrics, dashboards, logging, and troubleshooting. |
-| [Scripts](./scripts/) | Useful scripts and commands developed during experiments. |
+| `site` | Main development and integration branch. Contains documentation and website changes. |
+| `main` | Stable version of the project and production deployment branch. |
 
-*Directories and documentation will be added as the project evolves.*
+Contributors should create short-lived branches based on the type of change.
 
-## How I Document Things
+| Prefix | Purpose | Example |
+|---|---|---|
+| `docs/` | Documentation changes | `docs/kubernetes-networking` |
+| `site/` | Website changes | `site/homepage-improvements` |
+| `fix/` | Bug fixes | `fix/broken-navigation` |
+| `feature/` | New functionality | `feature/search-integration` |
+| `chore/` | Maintenance and tooling | `chore/update-dependencies` |
+| `refactor/` | Code restructuring | `refactor/sidebar-component` |
 
-I don't want this repository to be just a collection of commands that worked once.
+Pull requests should target `site`. Changes are reviewed, validated and integrated before being promoted to `main`.
 
-Whenever possible, I'll document:
+## Development
 
-1. **The problem:** What am I trying to solve?
-2. **The concept:** What is happening behind the scenes?
-3. **The implementation:** How did I configure or build it?
-4. **The troubleshooting:** What went wrong, and how did I investigate it?
-5. **The outcome:** What worked, what didn't, and what did I learn?
+To run the documentation website locally:
 
-The intention is to keep the documentation practical, honest, and useful to anyone trying to understand similar infrastructure concepts.
+### Prerequisites
 
-## Current Status
+- Node.js
+- npm
+- Git
 
-<details>
-<summary>Homelab progress</summary>
+### Setup
 
-- [x] Prepare the HP laptop as a dedicated Ubuntu host.
-- [x] Configure secure remote access using Tailscale.
-- [x] Install KVM, QEMU, and libvirt.
-- [x] Create the Kubernetes control-plane VM.
-- [x] Create the Kubernetes worker VM.
-- [ ] Configure and verify VM networking.
-- [ ] Install and configure the container runtime.
-- [ ] Bootstrap a Kubernetes cluster using kubeadm.
-- [ ] Deploy sample applications.
-- [ ] Set up monitoring and observability.
-- [ ] Experiment with automation and CI/CD.
+```bash
+# Clone the repository
+git clone https://github.com/08abhinav/homelab-infrastructure.git
 
-</details>
+# Enter the project directory
+cd homelab-infrastructure
+
+# Switch to the development branch
+git switch site
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+The local website will be available at the address printed by Astro, usually:
+
+```text
+http://localhost:4321
+```
+
+### Build the website
+
+To verify that the project can generate the production website:
+
+```bash
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Project Status
+
+This is a continuously evolving project.
+
+The physical host, virtualization environment and two-node Kubernetes cluster are already running. I'm continuing to explore cluster administration, networking, observability, application deployment and automation.
+
+Some experiments are complete, some are ongoing, and others are still planned. The documentation reflects that progress rather than presenting everything as a finished implementation.
 
 ## A Note
 
-This is a personal learning and experimentation environment, not a production infrastructure setup. Configurations may change, experiments may fail, and some implementations may be intentionally simplified because of hardware limitations.
+This is a personal learning and experimentation environment, not a production infrastructure setup.
 
-If you're learning Linux, networking, Kubernetes, or infrastructure engineering, feel free to explore the repository. Hopefully, some of these experiments and troubleshooting notes will help you along the way.
+Configurations may change, experiments may fail, and some implementations may be simplified because of hardware limitations. I prefer documenting those limitations and failures rather than presenting every experiment as a perfect solution.
+
+If you're learning Linux, networking, Kubernetes or infrastructure engineering, feel free to explore the repository and contribute.
 
 **Build it. Break it. Understand it. Fix it. Repeat.**
