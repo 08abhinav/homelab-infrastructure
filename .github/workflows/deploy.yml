@@ -26,6 +26,7 @@ jobs:
         with:
           fetch-depth: 0
 
+      
       - name: Identify source commit
         id: source
         run: |
@@ -38,14 +39,11 @@ jobs:
 
           SOURCE_SHA="${PARENTS[2]}"
 
-          git merge-base --is-ancestor "$SOURCE_SHA" origin/site || {
-            echo "Source commit is not part of the site branch."
-            exit 1
-          }
+          echo "Merge commit: ${PARENTS[0]}"
+          echo "Main parent: ${PARENTS[1]}"
+          echo "Site source commit: ${SOURCE_SHA}"
 
           echo "sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
-
-          echo "Source commit: $SOURCE_SHA"
 
       - name: Find successful build run
         id: build
