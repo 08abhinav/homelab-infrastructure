@@ -1,3 +1,4 @@
+
 name: Deploy Homelab Website
 
 on:
@@ -26,7 +27,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      
       - name: Identify source commit
         id: source
         run: |
@@ -52,11 +52,11 @@ jobs:
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
         run: |
           RUN_ID=$(gh api \
-            "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yaml/runs?head_sha=${SOURCE_SHA}&status=success&per_page=100" \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/build.yml/runs?head_sha=${SOURCE_SHA}&status=success&per_page=100" \
             --jq '[.workflow_runs[] | select(.head_branch == "site")][0].id // empty')
 
           if [ -z "$RUN_ID" ]; then
-            echo "No successful build found for $SOURCE_SHA"
+            echo "No successful build found for ${SOURCE_SHA}"
             exit 1
           fi
 
@@ -78,6 +78,8 @@ jobs:
             echo "Build artifact is missing index.html"
             exit 1
           }
+
+          echo "Build artifact validated successfully."
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -140,3 +142,13 @@ jobs:
 
           echo "Deployment timed out while waiting for SSM."
           exit 1
+
+      - name: Verify website
+        run: |
+          curl --fail --silent --show-error \
+            --retry 5 \
+            --retry-delay 5 \
+            https://homelab.abhinavnegi.site/ \
+            -o /dev/null
+
+          echo "Website is responding successfully."
